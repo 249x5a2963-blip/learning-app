@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduVerse AI | Physics Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Physics lab navigation">
+        <div class="brand">
+          <span class="brand-mark">EV</span>
+          <div>
+            <strong>EduVerse AI</strong>
+            <small>Physics Lab</small>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Experiments">
+          <button class="nav-item active" data-lab="pendulum">
+            <span>01</span>
+            Simple Pendulum
+          </button>
+          <button class="nav-item" data-lab="ohm">
+            <span>02</span>
+            Ohm's Law Circuit
+          </button>
+          <button class="nav-item" data-lab="lens">
+            <span>03</span>
+            Convex Lens Optics
+          </button>
+        </nav>
+
+        <div class="profile-card">
+          <p>Adaptive Level</p>
+          <strong id="learnerLevel">Beginner</strong>
+          <div class="level-bar" aria-hidden="true">
+            <span id="levelFill"></span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Interactive AI Learning App</p>
+            <h1>Virtual Physics Experiment Lab</h1>
+          </div>
+          <div class="stats-grid" aria-label="Learning progress">
+            <article>
+              <span id="xpValue">0</span>
+              <small>XP</small>
+            </article>
+            <article>
+              <span id="scoreValue">0%</span>
+              <small>Quiz</small>
+            </article>
+            <article>
+              <span id="timeValue">00:00</span>
+              <small>Time</small>
+            </article>
+          </div>
+        </header>
+
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <span class="pill">Simulation + Quiz + AI Tutor</span>
+            <h2 id="labTitle">Simple Pendulum</h2>
+            <p id="labSummary">
+              Explore how length and gravity control the period of a pendulum.
+            </p>
+          </div>
+          <div class="concept-badges" id="conceptBadges"></div>
+        </section>
+
+        <section class="workspace">
+          <div class="sim-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Experiment Canvas</p>
+                <h3 id="canvasTitle">Pendulum Motion</h3>
+              </div>
+              <button class="icon-button" id="resetButton" title="Reset experiment" aria-label="Reset experiment">
+                ↻
+              </button>
+            </div>
+            <canvas id="labCanvas" width="900" height="560" aria-label="Interactive physics simulation"></canvas>
+            <div class="sim-readout" id="simReadout"></div>
+          </div>
+
+          <div class="control-panel">
+            <div class="panel-header compact">
+              <div>
+                <p class="panel-kicker">Controls</p>
+                <h3>Change Variables</h3>
+              </div>
+            </div>
+            <div id="controls"></div>
+
+            <div class="quiz-card">
+              <div class="panel-header compact">
+                <div>
+                  <p class="panel-kicker">Adaptive Quiz</p>
+                  <h3 id="quizQuestion">Question loading</h3>
+                </div>
+              </div>
+              <div class="quiz-options" id="quizOptions"></div>
+              <p class="feedback" id="quizFeedback" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="lower-grid">
+          <article class="tutor-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">AI Tutor</p>
+                <h3>Context-Aware Explanation</h3>
+              </div>
+              <button class="voice-button" id="voiceButton">Speak</button>
+            </div>
+            <div class="tutor-feed" id="tutorFeed" aria-live="polite"></div>
+            <form class="ask-form" id="askForm">
+              <input id="askInput" type="text" placeholder="Ask about this experiment..." autocomplete="off" />
+              <button type="submit">Ask</button>
+            </form>
+          </article>
+
+          <article class="analytics-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Progress Analytics</p>
+                <h3>Skill Mastery</h3>
+              </div>
+            </div>
+            <div class="mastery-list" id="masteryList"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
